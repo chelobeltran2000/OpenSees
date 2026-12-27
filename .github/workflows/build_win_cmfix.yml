@@ -1,6 +1,5 @@
 # Builds opensees.pyd (Windows, Python 3.10-3.13) from OpenSees v3.8.0 + EASER ConcreteCM patch
-# (+ Concrete02/FSAM patch when the variant folder has them: v8f = E-SFI with Concrete02; v8g = v8f + E_SFI fixed;
-# v8h = v8g + ConcreteCM residual in the FSAM monotonic copies; v8i = v8h + E_SFI -band: eps_x from the band-average shear).
+# (+ Concrete02/FSAM patch when the variant folder has them: v8f = E-SFI with Concrete02).
 # Copy of the official build-win job (.github/workflows/build_cmake.yml), with a Python-version matrix and only this job.
 # Goes in the fork as .github/workflows/build_win_cmfix.yml on branch ConcreteCM-Fix, whose ROOT holds one folder per
 # variant (v6/, opt/, res/) with the patched ConcreteCM.cpp and ConcreteCM.h; each variant is built for every Python version.
@@ -20,8 +19,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.10", "3.11", "3.12", "3.13"]
-        variant: ["v8i"]
+        python: ["3.12"]
+        variant: ["v9"]
     steps:
       - name: OpenSees v3.8.0 (official repository)
         uses: actions/checkout@v4
@@ -45,15 +44,11 @@ jobs:
             cp $D/FSAM.cpp $D/FSAM.h SRC/material/nD/
             grep -n "EASER patch" SRC/material/uniaxial/Concrete02.h SRC/material/nD/FSAM.cpp
           fi
-          if [ -f $D/E_SFI.cpp ]; then          # v8g: E_SFI con (1+rho_h)^-60 y tangente consistente
-            cp $D/E_SFI.cpp $D/E_SFI.h SRC/element/mvlem/
-            grep -n "EASER patch" SRC/element/mvlem/E_SFI.cpp SRC/material/nD/FSAM.h
-          fi
           rm -rf fix
           grep -n "EASER" SRC/material/uniaxial/ConcreteCM.h
           grep -c "EASER fix 10" SRC/material/uniaxial/ConcreteCM.cpp
-          grep -c "EASER patch v8h" SRC/material/nD/FSAM.cpp
-          if [ "${{ matrix.variant }}" = "v8i" ]; then grep -c "EASER v8i" SRC/element/mvlem/E_SFI.cpp; fi
+          grep -c "EASER fix 11" SRC/material/uniaxial/ConcreteCM.cpp
+          grep -c "EASER fix 12" SRC/material/uniaxial/ConcreteCM.cpp
       - name: Microsoft Visual Studio
         uses: ilammy/msvc-dev-cmd@v1
         with:
@@ -103,7 +98,7 @@ jobs:
           $env:PYTHONPATH = "./build/Release/"
           python -c "import opensees as ops; ops.uniaxialMaterial('ConcreteCM', 1, -6.13, -0.0036, 3886.18, 7.236, 1.933, 0.292, 8e-5, 1.2, 10000.0, '-GapClose', 0); ops.testUniaxialMaterial(1); ops.setStrain(-0.001); print('ConcreteCM OK', ops.getStress())"
           python -c "import opensees as ops; ops.uniaxialMaterial('ConcreteCM', 2, -6.13, -0.0036, 3886.18, 7.236, 1.933, 0.292, 8e-5, 1.2, 10000.0, '-GapClose', 0, '-Residual', 0.2); ops.testUniaxialMaterial(2); ops.setStrain(-0.05); s = ops.getStress(); print('ConcreteCM -Residual', s); assert abs(s/-6.13 - 0.2) < 1e-9"
-          python -c "import opensees as ops; ops.uniaxialMaterial('Concrete02', 3, -6.13, -0.0024, -1.2, -0.01, 0.1, 0.5, 300.0); ops.uniaxialMaterial('SteelMPF', 4, 60.0, 60.0, 29000.0, 0.01, 0.01, 20.0, 0.925, 0.15); ops.nDMaterial('FSAM', 5, 0.0, 4, 4, 3, 0.0027, 0.01, 0.35, 0.005); print('FSAM con Concrete02 OK')"
+          python -c "import opensees as ops; ops.uniaxialMaterial('ConcreteCM', 3, -4.713749381772402, -0.0024003693159981854, 3927.5201114726847, 1.6388278343922935, 19.716875138974437, 0.2728592919549444, 8.336842105263158e-05, 1.2, 10.073525181229492, '-GapClose', 1, '-Residual', 0.2); ops.testUniaxialMaterial(3); [ops.setStrain((a+(b-a)*k/500)*1e-6) for a, b in ((0, 3136), (3136, 678), (678, 1391), (1391, -333), (-333, 100)) for k in range(1, 501)]; s = ops.getStress(); print('ConcreteCM fix 11: tension of a fully cracked fiber', s); assert abs(s) < 1e-9"
           python -c "import opensees as ops; ops.uniaxialMaterial('ConcreteCM', 6, -6.13, -0.0036, 3886.18, 7.236, 1.933, 0.292, 8e-5, 1.2, 10000.0, '-GapClose', 0); ops.uniaxialMaterial('SteelMPF', 4, 60.0, 60.0, 29000.0, 0.01, 0.01, 20.0, 0.925, 0.15); ops.nDMaterial('FSAM', 7, 0.0, 4, 4, 6, 0.0027, 0.01, 0.35, 0.005); print('FSAM con ConcreteCM OK')"
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
