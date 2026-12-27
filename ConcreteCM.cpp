@@ -62,7 +62,7 @@
 #define EASER_FC10 (EASER_CAPN ? fnewn+Et*(Tstrain-Teunn) : Et*(Tstrain-espln))
 // EASER fix 10: capped case whose line would reach zero right of the rule start S (esplp for 10, Ted for 13):
 // keep the original secant (continuous at S and Teunn). Also used for the rule 11/12/15 target points.
-#define EASER_SEC(S) (EASER_CAPN && Teunn-fnewn/Enewn >= (S))
+#define EASER_SEC(S) (EASER_CAPN ? Teunn-fnewn/Enewn >= (S) : espln > (S))	// EASER fix 12: also when the slope is not capped
 #define EASER_INIT_OPT EASER_ras = 0; EASER_ran = 0; EASER_preok = 0; Ceann = 0.0; Teann = 0.0; Ceanp = 0.0; Teanp = 0.0;
 #define EASER_SAVE_AUX EASER_Caux[0]=xn; EASER_Caux[1]=nn; EASER_Caux[2]=xsp; EASER_Caux[3]=xp; EASER_Caux[4]=np; EASER_Caux[5]=xcrk; EASER_Caux[6]=y; EASER_Caux[7]=z; EASER_Caux[8]=eunn; EASER_Caux[9]=funn; EASER_Caux[10]=espln; EASER_Caux[11]=Epln; EASER_Caux[12]=Esecn; EASER_Caux[13]=Esectest; EASER_Caux[14]=Esectest10; EASER_Caux[15]=Esectest13; EASER_Caux[16]=delen; EASER_Caux[17]=delfn; EASER_Caux[18]=fnewn; EASER_Caux[19]=Enewn; EASER_Caux[20]=esren; EASER_Caux[21]=fren; EASER_Caux[22]=Eren; EASER_Caux[23]=fnewstn; EASER_Caux[24]=Enewstn; EASER_Caux[25]=esrestn; EASER_Caux[26]=frestn; EASER_Caux[27]=Erestn; EASER_Caux[28]=eunp; EASER_Caux[29]=funp; EASER_Caux[30]=esplp; EASER_Caux[31]=Eplp; EASER_Caux[32]=Esecp; EASER_Caux[33]=delep; EASER_Caux[34]=delfp; EASER_Caux[35]=fnewp; EASER_Caux[36]=Enewp; EASER_Caux[37]=esrep; EASER_Caux[38]=frep; EASER_Caux[39]=Erep; EASER_Caux[40]=fnewstp; EASER_Caux[41]=Enewstp; EASER_Caux[42]=esrestp; EASER_Caux[43]=frestp; EASER_Caux[44]=Erestp; EASER_Caux[45]=esi; EASER_Caux[46]=esi10; EASER_Caux[47]=esi13; EASER_Caux[48]=fi; EASER_Caux[49]=fi10; EASER_Caux[50]=fi13; EASER_Caux[51]=Ei; EASER_Caux[52]=Ei10; EASER_Caux[53]=Ei13; EASER_Caux[54]=esf; EASER_Caux[55]=esf10; EASER_Caux[56]=esf13; EASER_Caux[57]=ff; EASER_Caux[58]=ff10; EASER_Caux[59]=ff13; EASER_Caux[60]=Ef; EASER_Caux[61]=Ef10; EASER_Caux[62]=Ef13; EASER_Caux[63]=R; EASER_Caux[64]=R10; EASER_Caux[65]=R13; EASER_Caux[66]=A; EASER_Caux[67]=A10; EASER_Caux[68]=A13; EASER_Caux[69]=fc; EASER_Caux[70]=Et; EASER_Caux[71]=fca; EASER_Caux[72]=Eta; EASER_Caux[73]=fcb; EASER_Caux[74]=Etb; EASER_Caux[75]=fa; EASER_Caux[76]=fb;
 #define EASER_RESTORE_AUX xn=EASER_Caux[0]; nn=EASER_Caux[1]; xsp=EASER_Caux[2]; xp=EASER_Caux[3]; np=EASER_Caux[4]; xcrk=EASER_Caux[5]; y=EASER_Caux[6]; z=EASER_Caux[7]; eunn=EASER_Caux[8]; funn=EASER_Caux[9]; espln=EASER_Caux[10]; Epln=EASER_Caux[11]; Esecn=EASER_Caux[12]; Esectest=EASER_Caux[13]; Esectest10=EASER_Caux[14]; Esectest13=EASER_Caux[15]; delen=EASER_Caux[16]; delfn=EASER_Caux[17]; fnewn=EASER_Caux[18]; Enewn=EASER_Caux[19]; esren=EASER_Caux[20]; fren=EASER_Caux[21]; Eren=EASER_Caux[22]; fnewstn=EASER_Caux[23]; Enewstn=EASER_Caux[24]; esrestn=EASER_Caux[25]; frestn=EASER_Caux[26]; Erestn=EASER_Caux[27]; eunp=EASER_Caux[28]; funp=EASER_Caux[29]; esplp=EASER_Caux[30]; Eplp=EASER_Caux[31]; Esecp=EASER_Caux[32]; delep=EASER_Caux[33]; delfp=EASER_Caux[34]; fnewp=EASER_Caux[35]; Enewp=EASER_Caux[36]; esrep=EASER_Caux[37]; frep=EASER_Caux[38]; Erep=EASER_Caux[39]; fnewstp=EASER_Caux[40]; Enewstp=EASER_Caux[41]; esrestp=EASER_Caux[42]; frestp=EASER_Caux[43]; Erestp=EASER_Caux[44]; esi=EASER_Caux[45]; esi10=EASER_Caux[46]; esi13=EASER_Caux[47]; fi=EASER_Caux[48]; fi10=EASER_Caux[49]; fi13=EASER_Caux[50]; Ei=EASER_Caux[51]; Ei10=EASER_Caux[52]; Ei13=EASER_Caux[53]; esf=EASER_Caux[54]; esf10=EASER_Caux[55]; esf13=EASER_Caux[56]; ff=EASER_Caux[57]; ff10=EASER_Caux[58]; ff13=EASER_Caux[59]; Ef=EASER_Caux[60]; Ef10=EASER_Caux[61]; Ef13=EASER_Caux[62]; R=EASER_Caux[63]; R10=EASER_Caux[64]; R13=EASER_Caux[65]; A=EASER_Caux[66]; A10=EASER_Caux[67]; A13=EASER_Caux[68]; fc=EASER_Caux[69]; Et=EASER_Caux[70]; fca=EASER_Caux[71]; Eta=EASER_Caux[72]; fcb=EASER_Caux[73]; Etb=EASER_Caux[74]; fa=EASER_Caux[75]; fb=EASER_Caux[76];
@@ -1898,7 +1898,7 @@ int ConcreteCM::setTrialStrain (double strain, double strainRate)
 				if ( fabs(Cstress) == 0.0) 
 				{     // Gap Model
 
-					Teunp=Cstrain;
+					Teunp=fmax(Cstrain,Ceunp);	// EASER fix 11: a fully cracked fiber keeps its largest crack opening (was Cstrain, which brought tension back)
 					Teanp=Teunp;	// EASER fix 8
 					Tfunp=Cstress;
 
@@ -1925,7 +1925,7 @@ int ConcreteCM::setTrialStrain (double strain, double strainRate)
 
 						// Fix 1  
 						Esectest=(ff-fi)/(esf-esi);
-						if ( Et==Esectest ) 
+						if ( Et==Esectest && !EASER_SEC(esi) )	/* EASER fix 12 */ 
 						{ 
 							if ( Tstrain>=EASER_EZN ) { 
 								fc=0;
@@ -4540,7 +4540,7 @@ int ConcreteCM::setTrialStrain (double strain, double strainRate)
 		double data2 = 0.0;
 		theResponse = new MaterialResponse(this, 102, data2);
 	} else if (strcmp(argv[0],"getInputParameters") == 0) {
-		Vector data3(12);   // EASER patch: +resf
+		Vector data3(11);
 		data3.Zero();
 		theResponse = new MaterialResponse(this, 103, data3);
 	} else
@@ -4632,7 +4632,7 @@ int ConcreteCM::setTrialStrain (double strain, double strainRate)
 
 	Vector ConcreteCM::getInputParameters(void)
 	{
-		Vector input_par(12); // size = max number of parameters (assigned + default); EASER patch: +resf
+		Vector input_par(11); // size = max number of parameters (assigned + default)
 
 		input_par.Zero();
 
@@ -4647,7 +4647,6 @@ int ConcreteCM::setTrialStrain (double strain, double strainRate)
 		input_par(8) = rt; 
 		input_par(9) = xcrp;
 		input_par(10) = Gap;
-		input_par(11) = resf;   // EASER patch (FSAM: residual de las copias monótonas)
 
 		return input_par;
 	}
